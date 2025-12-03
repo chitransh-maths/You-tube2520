@@ -1,154 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Scholarship Merit Holders</title>
-  <style>
-    body {
-      background-color: #0d0d0d;
-      color: #ffffff;
-      font-family: 'Segoe UI', sans-serif;
-      margin: 0;
-      padding: 20px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smilodon Hub — Ultra Edition</title>
 
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      text-align: center;
-    }
+<style>
+/* -------------------- GLOBAL RESET -------------------- */
+*{margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif;}
 
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 40px;
-      color: #00bcd4;
-      animation: slideDown 1s ease-out;
-    }
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 20px;
+  transition:background 1s ease, color 1s ease, backdrop-filter 1s ease;
+}
 
-    .card {
-      display: flex;
-      background-color: #1e1e1e;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-      margin-bottom: 30px;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      animation: fadeInUp 1s ease forwards;
-    }
+/* Fade animation */
+.fade{
+  animation: fadeTheme 1s ease;
+}
+@keyframes fadeTheme{
+  from{opacity:0;}
+  to{opacity:1;}
+}
 
-    .card:hover {
-      transform: scale(1.03);
-      box-shadow: 0 12px 25px rgba(0, 188, 212, 0.5);
-    }
+h1{font-size:2.4rem; margin-bottom:40px; transition:0.4s;}
 
-    .student-photo img {
-      width: 200px;
-      height: 200px;
-      object-fit: cover;
-      border-right: 3px solid #00bcd4;
-    }
+/* Theme switcher button */
+.theme-toggle{
+  position:fixed;
+  top:20px; right:20px;
+  padding:12px 18px;
+  border:none;
+  cursor:pointer;
+  font-size:1.2rem;
+  border-radius:12px;
+  background:white;
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+  display:flex; gap:8px; align-items:center;
+  transition:0.3s;
+}
+.theme-toggle:hover{transform:translateY(-4px);}
 
-    .student-info {
-      padding: 20px;
-      text-align: left;
-      flex-grow: 1;
-    }
+/* Button Grid */
+.buttons-grid{
+  width:100%; max-width:850px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+a{text-decoration:none;}
 
-    .student-info h2 {
-      margin-top: 0;
-      color: #4caf50;
-      font-size: 1.8rem;
-    }
+/* -------------------- THEME 1: LIGHT FUTURISTIC -------------------- */
+.theme-light{
+  background:#f5f7fa; color:#222;
+}
+.theme-light h1{color:#00838f;}
+.theme-light .btn{
+  padding:18px 36px; border-radius:50px; color:white;
+  background:linear-gradient(135deg,#4dd0e1,#00838f);
+  box-shadow:0 4px 15px rgba(0,131,143,0.4);
+  position:relative; overflow:hidden;
+  transition:.3s; text-align:center;
+}
+.theme-light .btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 25px rgba(0,131,143,0.6);
+}
 
-    .student-info p {
-      margin: 8px 0;
-      font-size: 1.1rem;
-      color: #ddd;
-    }
+/* -------------------- THEME 2: DARK NEON -------------------- */
+.theme-dark{
+  background:#0b0f19; color:#0ff;
+}
+.theme-dark h1{text-shadow:0 0 15px #0ff;}
+.theme-dark .btn{
+  padding:16px 32px; color:#0ff;
+  border:2px solid #0ff; border-radius:50px;
+  background:transparent; text-align:center;
+  box-shadow:0 0 10px #0ff,inset 0 0 10px #0ff;
+  transition:.3s;
+}
+.theme-dark .btn:hover{
+  background:#0ff; color:#09121f;
+  transform:translateY(-6px);
+}
 
-    /* Animations */
-    @keyframes fadeInUp {
-      0% {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+/* -------------------- THEME 3: GLASSMORPHISM -------------------- */
+.theme-glass{
+  background:linear-gradient(135deg,#e8f1ff,#ffffff);
+  color:#222;
+}
+.theme-glass .container{
+  width:100%; max-width:850px;
+  padding:30px; border-radius:25px;
+  background:rgba(255,255,255,0.4);
+  backdrop-filter:blur(14px);
+  box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+.theme-glass .btn{
+  padding:14px 30px; border-radius:18px;
+  background:rgba(255,255,255,0.3);
+  border:1px solid rgba(255,255,255,0.5);
+  backdrop-filter:blur(10px);
+  color:#222; transition:.3s; text-align:center;
+}
+.theme-glass .btn:hover{
+  background:white;
+  transform:translateY(-6px);
+}
 
-    @keyframes slideDown {
-      0% {
-        opacity: 0;
-        transform: translateY(-30px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Responsive */
-    @media (max-width: 700px) {
-      .card {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .student-photo img {
-        border-right: none;
-        border-bottom: 3px solid #00bcd4;
-      }
-
-      .student-info {
-        text-align: center;
-      }
-    }
-  </style>
+/* -------------------- THEME 4: CYBER AMOLED -------------------- */
+.theme-cyber{
+  background:#000000;
+  color:#39ff14;
+}
+.theme-cyber h1{
+  text-shadow:0 0 20px #39ff14;
+}
+.theme-cyber .btn{
+  padding:18px 34px;
+  border-radius:12px;
+  color:#39ff14;
+  background:rgba(0,0,0,0.6);
+  border:2px solid #39ff14;
+  box-shadow:0 0 12px #39ff14, inset 0 0 12px #39ff14;
+  transition:.3s;
+  text-align:center;
+}
+.theme-cyber .btn:hover{
+  background:#39ff14;
+  color:black;
+  transform:translateY(-6px);
+  box-shadow:0 0 22px #39ff14, inset 0 0 15px black;
+}
+</style>
 </head>
-<body>
-  <div class="container">
-    <h1>Scholarship Merit Holders</h1>
 
-    <!-- Student Card 1 -->
-    <div class="card">
-      <div class="student-photo">
-        <img src="https://via.placeholder.com/200x200?text=Student+1" alt="Student Photo">
-      </div>
-      <div class="student-info">
-        <h2>Name</h2>
-      
-        <p><strong>Score:</strong> 98.5%</p>
-        <p><strong>School:</strong> Kurar Village English</p>
-        <p><strong>District:</strong> Mumbai</p>
-      </div>
-    </div>
+<body class="theme-light">
 
-    <!-- Student Card 2 -->
-    <div class="card">
-      <div class="student-photo">
-        <img src="https://via.placeholder.com/200x200?text=Student+2" alt="Student Photo">
-      </div>
-      <div class="student-info">
-        <h2></h2>
-        
-        <p><strong>Score:</strong> 97.8%</p>
-        <p><strong>School:</strong> Kurar Village English MPS</p>
-        <p><strong>District:</strong> Mumbai</p>
-      </div>
-    </div>
+<button class="theme-toggle" onclick="toggleTheme()">
+  <span id="themeIcon">🌞</span> Theme
+</button>
 
-    <!-- Add more cards here -->
-  </div>
+<h1>Smilodon Hub</h1>
 
-  <script>
-    // Optional animation delay for multiple cards
-    const cards = document.querySelectorAll('.card');
-    cards.forEach((card, index) => {
-      card.style.animationDelay = `${index * 0.3}s`;
-    });
-  </script>
+<div class="container">
+<div class="buttons-grid">
+  <a href="https://instagram.com" target="_blank"><div class="btn">My Insta</div></a>
+  <a href="https://sites.google.com" target="_blank"><div class="btn">Google Sites</div></a>
+  <a href="https://chitranshcodeinterface.tiiny.site" target="_blank"><div class="btn">Code Interface</div></a>
+  <a href="https://chitranshsurvey.tiiny.site" target="_blank"><div class="btn">Survey</div></a>
+  <a href="https://chitranshcode.tiiny.site" target="_blank"><div class="btn">Chitransh Code</div></a>
+  <a href="https://championsingh.website3.me" target="_blank"><div class="btn">Champion Singh</div></a>
+</div>
+</div>
+
+<script>
+/* ------------------ THEMES ------------------ */
+const themes = ["theme-light","theme-dark","theme-glass","theme-cyber"];
+const icons  = ["🌞","🌙","🧊","⚡"];
+
+let index = 0;
+
+/* Load saved theme */
+if(localStorage.getItem("themeIndex")){
+  index = parseInt(localStorage.getItem("themeIndex"));
+  applyTheme();
+}
+
+/* Apply Theme */
+function applyTheme(){
+  document.body.className = themes[index] + " fade";
+  document.getElementById("themeIcon").innerHTML = icons[index];
+  localStorage.setItem("themeIndex", index);
+}
+
+/* Toggle theme manually */
+function toggleTheme(){
+  index = (index + 1) % themes.length;
+  applyTheme();
+}
+
+/* Auto-cycle every 8 seconds */
+setInterval(()=>{
+  index = (index + 1) % themes.length;
+  applyTheme();
+},8000);
+</script>
+
 </body>
-  </html>
+</html>
